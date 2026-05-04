@@ -1,0 +1,131 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, sans-serif;
+  background: #f0f0f0;
+  color: #1a1a1a;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+header {
+  background: #1e2a3a;
+  color: #fff;
+  padding: 14px 24px;
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  flex-shrink: 0;
+}
+
+header h1 {
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+header p {
+  font-size: 0.82rem;
+  color: #9ab;
+}
+
+.panels {
+  display: flex;
+  flex: 1;
+  gap: 0;
+  overflow: hidden;
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  border-right: 1px solid #d0d0d0;
+}
+
+.panel:last-child {
+  border-right: none;
+}
+
+.panel-header {
+  background: #f7f7f7;
+  border-bottom: 1px solid #d0d0d0;
+  padding: 8px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+}
+
+.panel-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: #666;
+}
+
+.btn-copy {
+  font-size: 0.75rem;
+  padding: 3px 10px;
+  border: 1px solid #bbb;
+  border-radius: 4px;
+  background: #fff;
+  color: #333;
+  cursor: pointer;
+  transition: background 0.12s, border-color 0.12s;
+}
+
+.btn-copy:hover {
+  background: #e8e8e8;
+  border-color: #999;
+}
+
+.btn-copy.copied {
+  background: #d4edda;
+  border-color: #7cb87e;
+  color: #276228;
+}
+
+textarea {
+  flex: 1;
+  width: 100%;
+  resize: none;
+  border: none;
+  outline: none;
+  padding: 16px;
+  font-family: 'SFMono-Regular', 'Consolas', 'Liberation Mono', monospace;
+  font-size: 0.85rem;
+  line-height: 1.55;
+  background: #fff;
+  color: #1a1a1a;
+  tab-size: 4;
+}
+
+textarea::placeholder {
+  color: #aaa;
+}
+
+#output {
+  background: #fafafa;
+  color: #222;
+}
+
+@media (max-width: 700px) {
+  .panels {
+    flex-direction: column;
+  }
+  .panel {
+    border-right: none;
+    border-bottom: 1px solid #d0d0d0;
+  }
+  .panel:last-child {
+    border-bottom: none;
+  }
+}

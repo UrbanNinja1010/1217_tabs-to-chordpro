@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chord Sheet → ChordPro Converter</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Chord Sheet → ChordPro</h1>
+    <p>Paste a chord sheet on the left — get ChordPro on the right. Converted locally, nothing uploaded.</p>
+  </header>
+
+  <div class="panels">
+    <div class="panel">
+      <div class="panel-header">
+        <span class="panel-label">Input — chord sheet</span>
+      </div>
+      <textarea id="input" spellcheck="false" placeholder="Paste your chord sheet here…
+
+[Verse 1]
+         G              B
+When you were here before,
+    C              Cm
+couldn't look you in the eyes"></textarea>
+    </div>
+
+    <div class="panel">
+      <div class="panel-header">
+        <span class="panel-label">Output — ChordPro</span>
+        <button class="btn-copy" id="copyBtn" type="button">Copy</button>
+      </div>
+      <textarea id="output" readonly spellcheck="false" placeholder="ChordPro output will appear here…"></textarea>
+    </div>
+  </div>
+
+  <script src="converter.js"></script>
+  <script>
+    const input = document.getElementById('input');
+    const output = document.getElementById('output');
+    const copyBtn = document.getElementById('copyBtn');
+
+    function run() {
+      const text = input.value;
+      output.value = text.trim() ? convert(text) : '';
+    }
+
+    input.addEventListener('input', run);
+
+    copyBtn.addEventListener('click', () => {
+      const text = output.value;
+      if (!text) return;
+      navigator.clipboard.writeText(text).then(() => {
+        copyBtn.textContent = 'Copied!';
+        copyBtn.classList.add('copied');
+        setTimeout(() => {
+          copyBtn.textContent = 'Copy';
+          copyBtn.classList.remove('copied');
+        }, 1500);
+      });
+    });
+  </script>
+</body>
+</html>
