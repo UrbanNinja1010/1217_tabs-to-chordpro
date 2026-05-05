@@ -1,4 +1,5 @@
 const CHORD_RE = /^[A-G][#b]?(m(?:aj)?|M(?:aj)?|dim|aug|sus\d*|add\d*)?(\d+)?(\/[A-G][#b]?)?$/;
+const PAREN_CHORD_RE = /^\([A-G][#b]?(m(?:aj)?|M(?:aj)?|dim|aug|sus\d*|add\d*)?(\d+)?(\/[A-G][#b]?)?\)$/;
 
 const SECTION_KEYWORDS = [
   'chorus', 'refrain', 'refrein', 'refrijn', 'verse', 'vers', 'couplet',
@@ -11,7 +12,7 @@ const SECTION_KEYWORDS = [
 const STRIP_SECTION_RE = /^(verse|chorus)\s*\d*$/i;
 
 function isChord(token) {
-  return CHORD_RE.test(token);
+  return CHORD_RE.test(token) || PAREN_CHORD_RE.test(token);
 }
 
 function isChordLine(line) {
@@ -142,18 +143,18 @@ function convert(input) {
       const next = i + 1 < lines.length ? lines[i + 1] : '';
       const nextTrimmed = next.trim();
 
-      if (nextTrimmed.startsWith('(')) {
-        // Annotation line follows the chord
+      if (!nextTrimmed || isHeaderLine(next) || isChordLine(next)) {
+        // Standalone chord(s) — next line is blank, a header, or another chord line
+        output.push(chordsToInline(chords));
+        i++;
+      } else if (nextTrimmed.startsWith('(')) {
+        // Annotation line follows the chord (parens with non-chord content)
         output.push(chordsToInline(chords) + nextTrimmed);
         i += 2;
-      } else if (nextTrimmed && !isHeaderLine(next) && !isChordLine(next)) {
+      } else {
         // Lyric line follows
         output.push(insertChordsIntoLyric(line, next));
         i += 2;
-      } else {
-        // Standalone chord(s)
-        output.push(chordsToInline(chords));
-        i++;
       }
       continue;
     }
